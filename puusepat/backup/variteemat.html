@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Väriteemat – Koivu & Kupari</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Serif+Display:ital@0;1&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* === TEEMA 1: KOIVUMETSÄ === */
+    --koivu-valkoinen: #F5F0E8;
+    --koivu-harmaa: #C8C0B0;
+    --koivu-kuori: #E8E0D0;
+    --koivu-tumma: #2C2416;
+    --koivu-okra: #8A7355;
+    --koivu-lehti: #7A8C5E;
+    --koivu-varjo: #4A3F30;
+
+    /* === TEEMA 2: KUPARIVERSTAS === */
+    --kupari-lämmin: #B87333;
+    --kupari-patinoitu: #7C9E8E;
+    --kupari-kirkas: #D4955A;
+    --kupari-tumma: #1E1510;
+    --kupari-kulta: #C8A96E;
+    --kupari-hiili: #3A2E24;
+    --kupari-savu: #6E5A48;
+
+    /* === TEEMA 3: PUUSEPÄNVERSTAS === */
+    --verstas-tammi: #4A2F1A;
+    --verstas-vaalea: #C4956A;
+    --verstas-seinä: #F2EDE4;
+    --verstas-metalli: #8C8278;
+    --verstas-hiili: #1C1410;
+    --verstas-okra: #9E7540;
+    --verstas-kerma: #EDE5D8;
+
+    /* === TEEMA 4: POHJOLAN YÖ === */
+    --yo-sininen: #1A2535;
+    --yo-lumi: #E8EEF5;
+    --yo-kupari: #C07840;
+    --yo-koivu: #D0C8B8;
+    --yo-jää: #A8B8C8;
+    --yo-tumma: #0D1520;
+    --yo-kulta: #B89050;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1A1208;
+    font-family: 'Josefin Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    height: 100vh;
+    min-height: 600px;
+    background: 
+      repeating-linear-gradient(
+        92deg,
+        transparent 0px,
+        transparent 60px,
+        rgba(184,115,51,0.04) 60px,
+        rgba(184,115,51,0.04) 61px
+      ),
+      repeating-linear-gradient(
+        2deg,
+        transparent 0px,
+        transparent 80px,
+        rgba(184,115,51,0.03) 80px,
+        rgba(184,115,51,0.03) 81px
+      ),
+      radial-gradient(ellipse at 20% 50%, rgba(184,115,51,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 30%, rgba(122,140,94,0.12) 0%, transparent 50%),
+      #1A1208;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -10%;
+    width: 2px;
+    height: 200%;
+    background: linear-gradient(to bottom, transparent, rgba(184,115,51,0.4), transparent);
+    transform: rotate(12deg);
+    animation: scanline 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes scanline {
+    0% { opacity: 0.3; left: -10%; }
+    100% { opacity: 0.6; left: 110%; }
+  }
+
+  .hero-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    color: rgba(184,115,51,0.7);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeIn 1.5s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 900;
+    line-height: 0.9;
+    text-align: center;
+    color: var(--verstas-kerma);
+    position: relative;
+    animation: fadeIn 2s ease both 0.3s;
+  }
+
+  .hero-title span {
+    display: block;
+    color: var(--kupari-lämmin);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .hero-subtitle {
+    margin-top: 2.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: rgba(200,185,165,0.5);
+    text-transform: uppercase;
+    animation: fadeIn 2s ease both 0.6s;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(184,115,51,0.4);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    animation: bounce 2s ease infinite;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(184,115,51,0.4), transparent);
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ---- SECTION HEADER ---- */
+  .section-header {
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+    position: relative;
+  }
+
+  .section-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    font-weight: 900;
+    color: rgba(184,115,51,0.06);
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--verstas-kerma);
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-subtitle {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: rgba(184,115,51,0.6);
+    text-transform: uppercase;
+    margin-top: 0.75rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---- THEME CARDS ---- */
+  .themes-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 6rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+  }
+
+  .theme-card {
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s;
+  }
+
+  .theme-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  }
+
+  /* CARD: KOIVUMETSÄ */
+  .card-koivu {
+    background: var(--koivu-valkoinen);
+    min-height: 520px;
+  }
+
+  .card-koivu .card-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 22px,
+        rgba(44,36,22,0.04) 22px,
+        rgba(44,36,22,0.04) 23px
+      ),
+      radial-gradient(ellipse at 80% 10%, rgba(122,140,94,0.2) 0%, transparent 60%),
+      var(--koivu-valkoinen);
+  }
+
+  /* CARD: KUPARIVERSTAS */
+  .card-kupari {
+    background: var(--kupari-tumma);
+    min-height: 520px;
+  }
+
+  .card-kupari .card-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 90% 90%, rgba(184,115,51,0.3) 0%, transparent 60%),
+      radial-gradient(ellipse at 10% 10%, rgba(124,158,142,0.2) 0%, transparent 50%),
+      var(--kupari-tumma);
+  }
+
+  /* CARD: VERSTAS */
+  .card-verstas {
+    background: var(--verstas-seinä);
+    min-height: 520px;
+  }
+
+  .card-verstas .card-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent 0px,
+        transparent 40px,
+        rgba(74,47,26,0.03) 40px,
+        rgba(74,47,26,0.03) 41px
+      ),
+      var(--verstas-seinä);
+  }
+
+  /* CARD: POHJOLAN YÖ */
+  .card-yo {
+    background: var(--yo-tumma);
+    min-height: 520px;
+  }
+
+  .card-yo .card-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(168,184,200,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 0% 100%, rgba(192,120,64,0.2) 0%, transparent 50%),
+      var(--yo-tumma);
+  }
+
+  /* Card inner content */
+  .card-inner {
+    position: relative;
+    z-index: 2;
+    padding: 2.5rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    opacity: 0.6;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+
+  .card-tagline {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    opacity: 0.6;
+    margin-bottom: 2rem;
+  }
+
+  /* Swatches */
+  .swatches {
+    display: flex;
+    gap: 0;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    height: 56px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+
+  .swatch {
+    flex: 1;
+    position: relative;
+    transition: flex 0.3s ease;
+    cursor: default;
+  }
+
+  .swatch:hover {
+    flex: 2;
+  }
+
+  .swatch-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 4px 5px;
+    font-size: 0.5rem;
+    letter-spacing: 0.05em;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    background: rgba(0,0,0,0.3);
+  }
+
+  .swatch:hover .swatch-label { opacity: 1; }
+
+  /* Color labels list */
+  .color-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    flex: 1;
+  }
+
+  .color-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .color-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  .color-info { flex: 1; }
+
+  .color-name {
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+
+  .color-hex {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+    font-family: monospace;
+  }
+
+  .color-use {
+    font-size: 0.6rem;
+    opacity: 0.4;
+    letter-spacing: 0.03em;
+  }
+
+  /* Divider */
+  .card-divider {
+    height: 1px;
+    margin: 1.5rem 0;
+    opacity: 0.2;
+  }
+
+  /* Usage tag */
+  .usage-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+
+  .tag {
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 30px;
+    border: 1px solid currentColor;
+    opacity: 0.6;
+  }
+
+  /* ---- DARK CARD OVERRIDES ---- */
+  .card-kupari .card-label,
+  .card-yo .card-label { color: rgba(200,185,165,0.7); }
+
+  .card-kupari .card-title { color: var(--kupari-kirkas); }
+  .card-yo .card-title { color: var(--yo-lumi); }
+
+  .card-kupari .card-tagline { color: var(--kupari-patinoitu); }
+  .card-yo .card-tagline { color: var(--yo-jää); }
+
+  .card-kupari .color-name,
+  .card-yo .color-name { color: #E8DFD0; }
+
+  .card-kupari .color-hex,
+  .card-kupari .color-use,
+  .card-yo .color-hex,
+  .card-yo .color-use { color: rgba(200,185,165,0.6); }
+
+  .card-kupari .card-divider { background: rgba(200,185,165,0.3); }
+  .card-yo .card-divider { background: rgba(168,184,200,0.3); }
+
+  .card-kupari .tag { color: var(--kupari-kirkas); }
+  .card-yo .tag { color: var(--yo-jää); }
+
+  .card-kupari .swatch-label { color: #fff; }
+  .card-yo .swatch-label { color: #fff; }
+
+  /* ---- LIGHT CARD OVERRIDES ---- */
+  .card-koivu .card-label { color: var(--koivu-okra); }
+  .card-koivu .card-title { color: var(--koivu-tumma); }
+  .card-koivu .card-tagline { color: var(--koivu-okra); }
+  .card-koivu .color-name { color: var(--koivu-tumma); }
+  .card-koivu .color-hex,
+  .card-koivu .color-use { color: var(--koivu-varjo); }
+  .card-koivu .card-divider { background: var(--koivu-harmaa); }
+  .card-koivu .tag { color: var(--koivu-okra); }
+  .card-koivu .swatch-label { color: #fff; }
+
+  .card-verstas .card-label { color: var(--verstas-okra); }
+  .card-verstas .card-title { color: var(--verstas-tammi); }
+  .card-verstas .card-tagline { color: var(--verstas-metalli); }
+  .card-verstas .color-name { color: var(--verstas-tammi); }
+  .card-verstas .color-hex,
+  .card-verstas .color-use { color: var(--verstas-metalli); }
+  .card-verstas .card-divider { background: var(--verstas-metalli); }
+  .card-verstas .tag { color: var(--verstas-okra); }
+  .card-verstas .swatch-label { color: #fff; }
+
+  /* ---- FULL-WIDTH MOOD STRIP ---- */
+  .mood-section {
+    padding: 5rem 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .mood-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 280px 280px;
+    gap: 1.5rem;
+  }
+
+  .mood-cell {
+    border-radius: 4px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease;
+  }
+
+  .mood-cell:hover { transform: scale(1.01); }
+
+  .mood-cell:nth-child(1) {
+    background: linear-gradient(135deg, var(--koivu-varjo) 0%, var(--koivu-okra) 60%, var(--koivu-lehti) 100%);
+  }
+
+  .mood-cell:nth-child(2) {
+    background: linear-gradient(135deg, var(--kupari-tumma) 0%, var(--kupari-hiili) 40%, var(--kupari-lämmin) 100%);
+    grid-row: span 2;
+  }
+
+  .mood-cell:nth-child(3) {
+    background: linear-gradient(135deg, var(--verstas-tammi) 0%, var(--verstas-okra) 80%, var(--verstas-vaalea) 100%);
+  }
+
+  .mood-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 0.5rem;
+  }
+
+  .mood-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.1;
+  }
+
+  .mood-text {
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+    max-width: 30ch;
+  }
+
+  /* ---- PALETTE ROW ---- */
+  .palette-section {
+    padding: 4rem 1.5rem 8rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .palette-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: var(--verstas-kerma);
+    margin-bottom: 2.5rem;
+    text-align: center;
+  }
+
+  .palette-strip {
+    display: flex;
+    height: 80px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  }
+
+  .palette-strip .swatch { flex: 1; }
+
+  .palette-hexes {
+    display: flex;
+    justify-content: space-around;
+    font-size: 0.6rem;
+    font-family: monospace;
+    color: rgba(200,185,165,0.4);
+    letter-spacing: 0.1em;
+    padding: 0.5rem 0;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    text-align: center;
+    padding: 3rem;
+    border-top: 1px solid rgba(184,115,51,0.1);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: rgba(200,185,165,0.2);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 700px) {
+    .mood-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .mood-cell:nth-child(2) { grid-row: auto; }
+    .themes-container { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">Väriteemat &bull; Puusepänverstas</div>
+  <h1 class="hero-title">
+    Koivu<br>
+    <span>&amp; Kupari</span>
+  </h1>
+  <p class="hero-subtitle">Neljä tunnelmaa &bull; Pohjoinen käsityö &bull; 2025</p>
+  <div class="scroll-hint">Vierittele</div>
+</section>
+
+<!-- THEME CARDS -->
+<div class="section-header">
+  <div class="section-number">01</div>
+  <h2 class="section-title">Väriteemat</h2>
+  <p class="section-subtitle">Neljä tulkintaa &bull; Koivu, Kupari, Puusepät, Verstas</p>
+</div>
+
+<div class="themes-container">
+
+  <!-- ====== TEEMA 1: KOIVUMETSÄ ====== -->
+  <div class="theme-card card-koivu">
+    <div class="card-bg"></div>
+    <div class="card-inner">
+      <div class="card-label">Teema 01</div>
+      <h3 class="card-title">Koivumetsä</h3>
+      <p class="card-tagline">Vaalea, puhdas, pohjoismainen</p>
+
+      <div class="swatches">
+        <div class="swatch" style="background:#F5F0E8"><span class="swatch-label" style="color:#333">Kuori</span></div>
+        <div class="swatch" style="background:#E8E0D0"><span class="swatch-label" style="color:#333">Koivu</span></div>
+        <div class="swatch" style="background:#C8C0B0"><span class="swatch-label" style="color:#333">Harmaa</span></div>
+        <div class="swatch" style="background:#8A7355"><span class="swatch-label">Okra</span></div>
+        <div class="swatch" style="background:#7A8C5E"><span class="swatch-label">Lehti</span></div>
+        <div class="swatch" style="background:#2C2416"><span class="swatch-label">Tumma</span></div>
+      </div>
+
+      <div class="color-list">
+        <div class="color-item">
+          <div class="color-dot" style="background:#F5F0E8;border:1px solid #C8C0B0"></div>
+          <div class="color-info">
+            <div class="color-name">Koivunkuori</div>
+            <div class="color-hex">#F5F0E8</div>
+          </div>
+          <div class="color-use">Tausta</div>
+        </div>
+        <div class="color-item">
+          <div class="color-dot" style="background:#8A7355"></div>
+          <div class="color-info">
+            <div class="color-name">Koivunokra</div>
+            <div class="color-hex">#8A7355</div>
+          </div>
+          <div class="color-use">Pääväri</div>
+        </div>
+        <div class="color-item">
+          <div class="color-dot" style="background:#7A8C5E"></div>
+          <div class="color-info">
+            <div class="color-name">Metsänvihreä</div>
+            <div class="color-hex">#7A8C5E</div>
+          </div>
+          <div class="color-use">Korostus</div>
+        </div>
+        <div class="color-item">
+          <div class="color-dot" style="background:#2C2416"></div>
+          <div class="color-info">
+            <div class="color-name">Tervakanki</div>
+            <div class="color-hex">#2C2416</div>
+          </div>
+          <div class="color-use">Teksti</div>
+        </div>
+      </div>
+
+      <hr class="card-divider">
+      <div class="usage-tags">
+        <span class="tag">Käyntikortti</span>
+        <span class="tag">Verkkosivut</span>
+        <span class="tag">Pakkaus</span>
+        <span class="tag">Vaalea</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== TEEMA 2: KUPARIVERSTAS ====== -->
+  <div class="theme-card card-kupari">
+    <div class="card-bg"></div>
+    <div class="card-inner">
+      <div class="card-label">Teema 02</div>
+      <h3 class="card-title">Kupariverstas</h3>
+      <p class="card-tagline">Lämmin, tumma, käsityöläinen</p>
+
+      <div class="swatches">
+        <div class="swatch" style="background:#1E1510"><span class="swatch-label">Hiili</span></div>
+        <div class="swatch" style="background:#3A2E24"><span class="swatch-label">Kanki</span></div>
+        <div class="swatch" style="background:#6E5A48"><span class="swatch-label">Savু</span></div>
+        <div class="swatch" style="background:#B87333"><span class="swatch-label">Kupari</span></div>
+        <div class="swatch" style="background:#D4955A"><span class="swatch-label">Kirkas</span></div>
+        <div class="swatch" style="background:#7C9E8E"><span class="swatch-label">Patiina</span></div>
+      </div>
+
+      <div class="color-list">
+        <div class="color-item">
+          <div class="color-dot" style="background:#1E1510"></div>
+          <div class="color-info">
+            <div class="color-name">Takahiili</div>
+            <div class="color-hex">#1E1510</div>
+          </div>
+          <div class="color-use">Tausta</div>
+        </div>
+        <div class="color-item">
+          <div class="color-dot" style="background:#B87333"></div>
+          <div class="color-info">
+            <div class="color-name">Kupari</div>
+            <div class="color-hex">#B87333</div>
+          </div>
+          <div class="color-use">Pääväri</div>
+        </div>
+        <div class="color-item">
+          <div class="color-dot" style="background:#7C9E8E"></div>
+          <div class="color-info">
+            <div class="color-name">Kuparipatiina</div>
+            <div class="color-hex">#7C9E8E</div>
+          </div>
+          <div class="color-use">Korostus</div>
+        </div>
+        <div class="color-item">
+          <div class="color-dot" style="background:#C8A96E"></div>
+          <div class="color-info">
+            <div class="color-name">Lämminkulta</div>
+            <div class="color-hex">#C8A96E</div>
+          </div>
+          <div class="color-use">Aksentti</div>
+        </div>
+      </div>
+
+      <hr class="card-divider">
+      <div class="usage-tags">
+        <span class="tag">Logo</span>
+        <span class="tag">Mainokset</span>
+        <span class="tag">Tumma teema</span>
+        <span class="tag">Premium</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== TEEMA 3: VERSTASKERMA ====== -->
+  <div class="theme-card card-verstas">
+    <div class="card-bg"></div>
+    <div class="card-inner">
+      <div class="card-label">Teema 03</div>
+      <h3 class="card-title">Verstaskerma</h3>
+      <p class="card-tagline">Neutraali, raikas, ammattitaitoinen</p>
+
+      <div class="swatches">
+        <div class="swatch" style="background:#F2EDE4"><span class="swatch-label" style="color:#333">Kerma</span></div>
+        <div class="swatch" style="background:#EDE5D8"><span class="swatch-label" style="color:#333">Vaalea</span></div>
+        <div class="swatch" style="background:#8C8278"><span class="swatch-label">Metalli</span></div>
+        <div class="swatch" style="background:#9E7540"><span class="swatch-label">Okra</span></div>
+        <div class="swatch" style="background:#C4956A"><span class="swatch-label">Tammi</span></div>
+        <div class="swatch" style="background:#4A2F1A"><span class="swatch-label">Tumma</span></div>
+      </div>
+
+      <div class="color-list">
+        <div class="color-item">
+          <div class="color-dot" style="background:#F2EDE4;border:1px solid #8C8278"></div>
+          <div class="color-info">
+            <div class="color-name">Verstasvaalea</div>
+            <div class="color-hex">#F2EDE4</div>
+          </div>
+          <div class="color-use">Tausta</div>
+        </div>
+        <div class="color-item">
+          <div class="color-dot" style="background:#9E7540"></div>
+          <div class="color-info">
+            <div class="color-name">Sahanpuruokra</div>
+            <div class="color-hex">#9E7540</div>
+          </div>
+          <div class="color-use">Pääväri</div>
+        </div>
+        <div class="color-item">
+          <div class="color-dot" style="background:#8C8278"></div>
+          <div class="color-info">
+            <div class="color-name">Terästaltta</div>
+            <div class="color-hex">#8C8278</div>
+          </div>
+          <div class="color-use">Korostus</div>
+        </div>
+        <div class="color-item">
+          <div class="color-dot" style="background:#4A2F1A"></div>
+          <div class="color-info">
+            <div class="color-name">Tammirunko</div>
+            <div class="color-hex">#4A2F1A</div>
+          </div>
+          <div class="color-use">Teksti</div>
+        </div>
+      </div>
+
+      <hr class="card-divider">
+      <div class="usage-tags">
+        <span class="tag">Kirjekuori</span>
+        <span class="tag">Laskut</span>
+        <span class="tag">Yritysgrafiikka</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== TEEMA 4: POHJOLAN YÖ ====== -->
+  <div class="theme-card card-yo">
+    <div class="card-bg"></div>
+    <div class="card-inner">
+      <div class="card-label">Teema 04</div>
+      <h3 class="card-title">Pohjolan Yö</h3>
+      <p class="card-tagline">Sininen, arktinen, mystinen</p>
+
+      <div class="swatches">
+        <div class="swatch" style="background:#0D1520"><span class="swatch-label">Yö</span></div>
+        <div class="swatch" style="background:#1A2535"><span class="swatch-label">Taivas</span></div>
+        <div class="swatch" style="background:#A8B8C8"><span class="swatch-label">Jää</span></div>
+        <div class="swatch" style="background:#E8EEF5"><span class="swatch-label">Lumi</span></div>
+        <div class="swatch" style="background:#C07840"><span class="swatch-label">Kupari</span></div>
+        <div class="swatch" style="background:#B89050"><span class="swatch-label">Kulta</span></div>
+      </div>
+
+      <div class="color-list">
+        <div class="color-item">
+          <div class="color-dot" style="background:#1A2535"></div>
+          <div class="color-info">
+            <div class="color-name">Yötaivas</div>
+            <div class="color-hex">#1A2535</div>
+          </div>
+          <div class="color-use">Tausta</div>
+        </div>
+        <div class="color-item">
+          <div class="color-dot" style="background:#E8EEF5"></div>
+          <div class="color-info">
+            <div class="color-name">Lumivalo</div>
+            <div class="color-hex">#E8EEF5</div>
+          </div>
+          <div class="color-use">Teksti</div>
+        </div>
+        <div class="color-item">
+          <div class="color-dot" style="background:#C07840"></div>
+          <div class="color-info">
+            <div class="color-name">Pohjolan Kupari</div>
+            <div class="color-hex">#C07840</div>
+          </div>
+          <div class="color-use">Pääväri</div>
+        </div>
+        <div class="color-item">
+          <div class="color-dot" style="background:#A8B8C8"></div>
+          <div class="color-info">
+            <div class="color-name">Jääpinta</div>
+            <div class="color-hex">#A8B8C8</div>
+          </div>
+          <div class="color-use">Korostus</div>
+        </div>
+      </div>
+
+      <hr class="card-divider">
+      <div class="usage-tags">
+        <span class="tag">Talvikausi</span>
+        <span class="tag">Tumma UI</span>
+        <span class="tag">Luksus</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MOOD SECTION -->
+<section class="mood-section">
+  <div class="section-header" style="padding-top:2rem">
+    <div class="section-number">02</div>
+    <h2 class="section-title">Tunnelmat</h2>
+    <p class="section-subtitle">Moodboard &bull; Visuaalinen ilme</p>
+  </div>
+
+  <div class="mood-grid">
+    <div class="mood-cell">
+      <div class="mood-label">Koivu &bull; Vaalea</div>
+      <h3 class="mood-title">Pohjoinen<br>Puhtaus</h3>
+      <p class="mood-text">Koivun valkoinen kuori, vaaleat puupinnat, rauhallinen pohjoismainen luonto.</p>
+    </div>
+    <div class="mood-cell">
+      <div class="mood-label">Kupari &bull; Verstas</div>
+      <h3 class="mood-title">Tulella<br>Taottu</h3>
+      <p class="mood-text">Punahehkuinen kupari hiilen ja savun ympäröimänä. Käsityöläisen jälki on näkyvissä joka kulmassa. Autenttisuus, lämpö, materiaali.</p>
+    </div>
+    <div class="mood-cell">
+      <div class="mood-label">Puusepänverstas &bull; Lämpö</div>
+      <h3 class="mood-title">Sahanpurun<br>Tuoksu</h3>
+      <p class="mood-text">Tammi, pyökki, saarni. Käden jälki näkyy – ja se on hyvä asia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MASTER PALETTE -->
+<section class="palette-section">
+  <h2 class="palette-title">Yhdistetty pääpaletti</h2>
+  <div class="palette-strip">
+    <div class="swatch" style="background:#F5F0E8"></div>
+    <div class="swatch" style="background:#E8E0D0"></div>
+    <div class="swatch" style="background:#C8C0B0"></div>
+    <div class="swatch" style="background:#8A7355"></div>
+    <div class="swatch" style="background:#7A8C5E"></div>
+    <div class="swatch" style="background:#9E7540"></div>
+    <div class="swatch" style="background:#B87333"></div>
+    <div class="swatch" style="background:#D4955A"></div>
+    <div class="swatch" style="background:#C8A96E"></div>
+    <div class="swatch" style="background:#7C9E8E"></div>
+    <div class="swatch" style="background:#6E5A48"></div>
+    <div class="swatch" style="background:#4A2F1A"></div>
+    <div class="swatch" style="background:#3A2E24"></div>
+    <div class="swatch" style="background:#2C2416"></div>
+    <div class="swatch" style="background:#1E1510"></div>
+  </div>
+  <div class="palette-hexes">
+    <span>#F5F0E8</span>
+    <span>#C8C0B0</span>
+    <span>#8A7355</span>
+    <span>#7A8C5E</span>
+    <span>#B87333</span>
+    <span>#D4955A</span>
+    <span>#7C9E8E</span>
+    <span>#4A2F1A</span>
+    <span>#1E1510</span>
+  </div>
+</section>
+
+<footer>
+  Puusepänverstas &bull; Koivu &amp; Kupari &bull; Väriteema 2025
+</footer>
+
+</body>
+</html>

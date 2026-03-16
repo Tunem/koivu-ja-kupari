@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8">
+    <title>Koivu & Kupari Puusepät</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body>
+    <main>
+      <!-- Header -->
+      <header>
+        <div class="container">
+          <img class="logo" src="../images/logo_250_150.webp">
+          <button class="hamburger" id="hamburger" aria-label="Valikko">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <nav id="nav">
+            <ul>
+              <li><a href="pages/yritys.html">Meistä</a></li>
+              <li><a href="#palvelut">Palvelut</a></li>
+              <li><a href="#yhteys">Yhteystiedot</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Hero Section -->
+      <section id="koti" class="hero">
+        <div class="container">
+          <h2>Koivu & Kupari Puusepät</h2>
+          <p>Mittatarkkaa osaamista kotiisi</p>
+          <a href="../index.html#yhteys" class="btn">Ota yhteyttä</a>
+        </div>
+      </section>
+      
+      <!-- Yritysesittely Section -->
+      <section id="yritys" class="section">
+        <div class="container">
+          <h2>Meistä</h2>
+          <h3>Koivu & Kupari Puusepät</h3>
+          <p>
+            Koivu & Kupari Puusepät on Joensuussa toimiva puusepänverstas, joka valmistaa mittatilauskalusteita ja toteuttaa pienremontteja koteihin ja yritystiloihin.
+            Yhdistämme perinteisen puusepäntaidon moderniin suunnitteluun, jotta jokainen lopputulos on sekä käytännöllinen että esteettisesti viimeistelty.
+            Arvolupauksemme on selkeä: saat yksilöllisesti suunnitellun ja huolellisesti toteutetun ratkaisun, joka kestää aikaa ja käyttöä.
+            Kuuntelemme toiveesi tarkasti ja toteutamme projektin sovitussa aikataulussa – laadusta tinkimättä.
+          </p>
+          <br>
+          <h3>Miksi valita Koivu & Kupari?</h3>
+          <div class="korttirivi">
+            <div class="kortti">
+              <div class="kortti-ikoni">✏️</div>
+              <h3>Yksilöllinen suunnittelu</h3>
+              <p>Jokainen projekti räätälöidään asiakkaan tilan, tarpeiden ja tyylin mukaan.</p>
+            </div>
+            <div class="kortti">
+              <div class="kortti-ikoni">🪵</div>
+              <h3>Laadukas käsityö</h3>
+              <p>Huolellinen työnjälki ja kestävät materiaalit takaavat pitkäikäisen lopputuloksen.</p>
+            </div>
+            <div class="kortti">
+              <div class="kortti-ikoni">🔧</div>
+              <h3>Kokonaisvaltainen palvelu</h3>
+              <p>Suunnittelusta asennukseen – kaikki samasta verstaasta.</p>
+            </div>
+            <div class="kortti">
+              <div class="kortti-ikoni">📍</div>
+              <h3>Paikallinen ja luotettava</h3>
+              <p>Joensuulainen toimija, joka palvelee asiakkaitaan joustavasti ja henkilökohtaisesti.</p>
+            </div>
+          </div>
+          <div class="some-linkit">
+            <h3>Seuraa meitä somessa</h3>
+            <div class="some-rivi">
+              <a href="#" class="some-nappi">📘 Facebook</a>
+              <a href="#" class="some-nappi">📸 Instagram</a>
+              <a href="#" class="some-nappi">🎥 TikTok</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer>
+        <div class="container">
+          <p>&copy; 2026 Koivu & Kupari Puusepät. All rights reserved.</p>
+        </div>
+      </footer>
+    </main>
+    <script>
+      const hamburger = document.getElementById('hamburger');
+      const nav = document.getElementById('nav');
+
+      hamburger.addEventListener('click', function() {
+        hamburger.classList.toggle('auki');
+        nav.classList.toggle('auki');
+      });
+
+      // Sulje valikko kun linkki painetaan
+      nav.querySelectorAll('a').forEach(function(linkki) {
+        linkki.addEventListener('click', function() {
+          hamburger.classList.remove('auki');
+          nav.classList.remove('auki');
+        });
+      });
+    </script>
+  </body>
+</html>
